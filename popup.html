@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  body { width: 365px; margin: 0; padding: 12px; background: #090d16; color: #f8fafc; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  h1 { font-size: 0.98rem; margin: 0; color: #38bdf8; }
+  #clock-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #facc15; text-align: right; line-height: 1.35; }
+  .card { background: #141a29; border: 1px solid #232d42; border-radius: 10px; padding: 10px; margin-bottom: 9px; }
+  label { display: block; font-size: 10.5px; color: #94a3b8; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .row { display: flex; gap: 6px; margin-bottom: 7px; }
+  input { flex: 1; background: #090d16; color: #fff; border: 1px solid #334155; border-radius: 7px; padding: 6px 8px; font-size: 12.5px; text-transform: uppercase; min-width: 0; }
+  button { background: #38bdf8; color: #090d16; border: none; border-radius: 7px; padding: 6px 11px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  button.preset { background: #1e293b; color: #e2e8f0; font-size: 10.5px; padding: 4px 7px; }
+  #route-map { width: 100%; height: 140px; background: #060a12; border: 1px solid #1e293b; border-radius: 8px; display: block; margin-top: 6px; }
+  #route-stats { font-size: 11px; color: #38bdf8; font-weight: 700; text-align: center; margin-top: 5px; }
+  #metar-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #e2e8f0; background: #090d16; padding: 7px; border-radius: 7px; border: 1px solid #1e293b; word-break: break-word; min-height: 36px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+  .stat { background: #090d16; padding: 6px; border-radius: 7px; border: 1px solid #1e293b; text-align: center; }
+  .stat-val { font-size: 1.05rem; font-weight: 800; color: #38bdf8; }
+  .stat-lbl { font-size: 10.5px; color: #94a3b8; }
+  #safety-banner { margin-top: 7px; padding: 6px; border-radius: 7px; font-size: 11.5px; font-weight: 700; text-align: center; background: #1e293b; color: #e2e8f0; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>✈️ SkyPilot Flight Planner</h1>
+    <div id="clock-box">Loading time...</div>
+  </div>
+
+  <div class="card">
+    <label>Great-Circle Route Map (Start → End)</label>
+    <div class="row">
+      <input id="dep-icao" type="text" maxlength="4" value="KHEF" placeholder="Start (HEF)">
+      <input id="arr-icao" type="text" maxlength="4" value="KJYO" placeholder="End (JYO)">
+      <button id="btn-route">Plot Route</button>
+    </div>
+    <div class="row" style="margin-bottom:0;">
+      <button class="preset" data-dep="KHEF" data-arr="KJYO" data-rwy="16">KHEF → KJYO</button>
+      <button class="preset" data-dep="KHEF" data-arr="KCHO" data-rwy="16">KHEF → KCHO</button>
+      <button class="preset" data-dep="KHEF" data-arr="KLAX" data-rwy="16">KHEF → KLAX</button>
+    </div>
+    <canvas id="route-map" width="321" height="140"></canvas>
+    <div id="route-stats">Tap "Plot Route" to map curved path &amp; stats</div>
+  </div>
+
+  <div class="card">
+    <label>Departure METAR, Flight Cat &amp; Crosswind</label>
+    <div id="metar-box">Fetching live FAA METAR...</div>
+    <div class="row" style="margin-top:7px;">
+      <input id="rwy" type="number" min="1" max="36" value="16" placeholder="Rwy">
+      <input id="wdir" type="number" min="0" max="360" value="210" placeholder="Dir °">
+      <input id="wspd" type="number" min="0" max="99" value="12" placeholder="kt">
+      <button id="btn-calc">Calc</button>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div id="xwind-val" class="stat-val">-- kt</div>
+        <div class="stat-lbl">Crosswind</div>
+      </div>
+      <div class="stat">
+        <div id="hwind-val" class="stat-val">-- kt</div>
+        <div class="stat-lbl">Headwind / Tailwind</div>
+      </div>
+    </div>
+    <div id="safety-banner">Cessna 172 Max Crosswind: 15 kt</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

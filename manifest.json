@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "SkyPilot METAR, Crosswind & Route Planner",
+  "version": "1.2",
+  "description": "Live FAA METAR weather, VFR/IFR status, runway crosswind calculator, triple aviation clock, and curved great-circle route map for student pilots.",
+  "permissions": [],
+  "host_permissions": [
+    "https://aviationweather.gov/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SkyPilot Flight Planner"
+  }
+}
